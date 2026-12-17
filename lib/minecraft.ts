@@ -17,14 +17,6 @@ export type ServerStatus = {
     playerList: OnlinePlayer[]
 }
 
-export type ChatMessage = {
-    id: number
-    time: string
-    author: string | null
-    message: string
-    kind: "chat" | "join" | "leave" | "system"
-}
-
 // Shape of the parts of https://api.mcsrvstat.us/3/<address> that we use
 type McSrvStat = {
     online?: boolean
@@ -108,24 +100,3 @@ export async function getServerStatus(): Promise<ServerStatus> {
     }
 }
 
-const DEMO_CHAT: ChatMessage[] = [
-    { id: 1, time: "12:02", author: null, message: "Ronya joined the game", kind: "join" },
-    { id: 2, time: "12:03", author: "Ronya", message: "anyone up for building a castle?", kind: "chat" },
-    { id: 3, time: "12:04", author: "Boowe", message: "omw, grabbing oak logs first", kind: "chat" },
-    { id: 4, time: "12:06", author: "DragonRider", message: "left the game", kind: "leave" },
-    { id: 5, time: "12:07", author: "Fighter", message: "found a village at -320, 64", kind: "chat" },
-    { id: 6, time: "12:09", author: null, message: "Server restart in 10 minutes", kind: "system" },
-    { id: 7, time: "12:10", author: "Boowe", message: "brb, dropping stuff in the base chest", kind: "chat" },
-]
-
-/**
- * Recent chat lines from the server.
- *
- * This is demo data for now. To make it live you need a way to read the server:
- * - RCON: connect from a route handler and run "list" / listen to chat events
- * - Log tailing: read the server's latest.log and parse chat lines
- * Once you have real messages, replace the body of this function.
- */
-export function getRecentChat(): ChatMessage[] {
-    return DEMO_CHAT
-}

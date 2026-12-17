@@ -4,10 +4,13 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { ArrowUpRight, Compass, Images as ImagesIcon, MessagesSquare } from "lucide-react"
 import { auth } from "@/lib/auth"
+import { isDashboardAdmin } from "@/lib/admin"
+import { isRconConfigured } from "@/lib/rcon"
 import { ServerStatusCard } from "./components/ServerStatus"
 import { ChatFeed } from "./components/ChatFeed"
 import { MembersCard } from "./components/Members"
 import { LogoutButton } from "./components/LogoutButton"
+import { ConsoleCard } from "./components/ConsoleCard"
 
 const DISCORD_URL = "https://discord.gg/VXZWeAq5Nq"
 
@@ -84,6 +87,12 @@ async function Dashboard() {
                         How to join the server
                     </Link>
                 </section>
+
+                {isDashboardAdmin(session.user) && (
+                    <div className="lg:col-span-3">
+                        <ConsoleCard configured={isRconConfigured()} />
+                    </div>
+                )}
             </div>
         </div>
     )
